@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 DOGE EMPIRE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Arial,sans-serif;background:linear-gradient(160deg,#0b0b12,#171323);color:white;min-height:100vh;overflow-x:hidden}
+.container{width:100%;max-width:500px;margin:auto;min-height:100vh;padding:22px 18px 100px}
+.header{text-align:center;margin-bottom:25px}.logo{font-size:42px;margin-bottom:5px}.title{font-size:28px;font-weight:900;letter-spacing:1px}
+.beta{display:inline-block;margin-top:7px;padding:4px 10px;border-radius:20px;background:#292333;color:#bca8ff;font-size:12px}
+.card{background:rgba(30,27,42,.95);border:1px solid #393349;border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.label{color:#aaa5b7;font-size:14px;text-align:center;margin-bottom:5px}.coins{text-align:center;font-size:38px;font-weight:900;color:#ffd84d;margin-bottom:15px}
+.energy-title{display:flex;justify-content:space-between;color:#c6c1cf;font-size:14px;margin-bottom:8px}.energy-bar{width:100%;height:13px;background:#292633;border-radius:20px;overflow:hidden}
+.energy-fill{height:100%;width:100%;background:linear-gradient(90deg,#ffb52e,#ffe16b);border-radius:20px;transition:width .2s}
+.tap-area{text-align:center;margin:25px 0}.tap-text{color:#aaa5b7;font-size:15px;margin-bottom:12px}
+.doge{width:210px;height:210px;border-radius:50%;border:8px solid #ffd84d;background:radial-gradient(circle at 35% 30%,#fff0a5,#e5a92d);display:flex;align-items:center;justify-content:center;margin:auto;font-size:105px;cursor:pointer;user-select:none;box-shadow:0 0 30px rgba(255,216,77,.25),inset 0 0 30px rgba(255,255,255,.2);transition:transform .08s}
+.doge:active{transform:scale(.92)}.plus{position:fixed;pointer-events:none;font-size:25px;font-weight:bold;color:#ffe16b;animation:floatUp .8s ease-out forwards;z-index:99}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-90px) scale(1.3)}}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.menu button{border:1px solid #393349;background:#211e2c;color:white;border-radius:16px;padding:15px 5px;font-size:12px;font-weight:bold;cursor:pointer}
+.menu button:active{transform:scale(.96)}.menu-icon{display:block;font-size:25px;margin-bottom:7px}.section{display:none}.section.active{display:block}.section h2{margin-bottom:15px}
+.task,.friend,.rank{background:#211e2c;border:1px solid #393349;border-radius:16px;padding:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.task-info{display:flex;align-items:center;gap:12px}.task-icon{font-size:28px}.task button{border:0;background:#ffd84d;color:#17130a;padding:9px 13px;border-radius:10px;font-weight:bold}
+.friend button{border:0;background:#ffd84d;color:#17130a;padding:9px 13px;border-radius:10px;font-weight:bold}.rank-number{width:35px;font-weight:bold}.rank-name{flex:1}.rank-coins{color:#ffd84d}
+.note{text-align:center;color:#777181;font-size:12px;margin-top:20px}.reset{width:100%;border:1px solid #4b4359;background:transparent;color:#aaa5b7;padding:12px;border-radius:12px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><div class="logo">👑</div><div class="title">DOGE EMPIRE</div><span class="beta">β</span></div>
+<div id="home" class="section active">
+<div class="card"><div class="label">YOUR COINS</div><div class="coins" id="coins">0</div>
+<div class="energy-title"><span>⚡ Energy</span><span id="energyText">100 / 100</span></div>
+<div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div></div>
+<div class="tap-area"><div class="tap-text">🪙 TAP TO EARN</div><div class="doge" id="doge">🐕</div></div>
+<div class="menu">
+<button onclick="showSection('home')"><span class="menu-icon">🪙</span>TAP</button>
+<button onclick="showSection('tasks')"><span class="menu-icon">🎯</span>TASKS</button>
+<button onclick="showSection('friends')"><span class="menu-icon">👥</span>FRIENDS</button>
+<button onclick="showSection('leaderboard')"><span class="menu-icon">🏆</span>RANK</button>
+<button onclick="showSection('tasks')"><span class="menu-icon">🎁</span>BONUS</button>
+<button onclick="resetGame()"><span class="menu-icon">⚙️</span>RESET</button>
+</div><div class="note">Progress is saved on this device.</div></div>
+<div id="tasks" class="section"><div class="card"><h2>🎯 Tasks</h2>
+<div class="task"><div class="task-info"><div class="task-icon">📱</div><div><b>Daily Tap</b><br><small>Tap the Doge 10 times</small></div></div><button onclick="claimTask(this,100)">+100</button></div>
+<div class="task"><div class="task-info"><div class="task-icon">🔥</div><div><b>Empire Builder</b><br><small>Earn 1,000 coins</small></div></div><button onclick="claimTask(this,500)">+500</button></div>
+<div class="task"><div class="task-info"><div class="task-icon">👑</div><div><b>Royal Bonus</b><br><small>Claim your royal reward</small></div></div><button onclick="claimTask(this,1000)">+1000</button></div>
+<button class="reset" onclick="showSection('home')">← Back to Empire</button></div></div>
+<div id="friends" class="section"><div class="card"><h2>👥 Friends</h2>
+<div class="friend"><div><b>Invite friends</b><br><small>Bring friends to the Empire</small></div><button onclick="inviteFriend()">INVITE</button></div>
+<div class="friend"><span>👤 Friends invited</span><b id="friendCount">0</b></div>
+<button class="reset" onclick="showSection('home')">← Back</button></div></div>
+<div id="leaderboard" class="section"><div class="card"><h2>🏆 Leaderboard</h2>
+<div class="rank"><span class="rank-number">🥇</span><span class="rank-name">DogeKing</span><span class="rank-coins">98,420</span></div>
+<div class="rank"><span class="rank-number">🥈</span><span class="rank-name">MoonDoge</span><span class="rank-coins">76,800</span></div>
+<div class="rank"><span class="rank-number">🥉</span><span class="rank-name">DogeMaster</span><span class="rank-coins">54,210</span></div>
+<div class="rank"><span class="rank-number">4</span><span class="rank-name">You 👑</span><span class="rank-coins" id="yourRankCoins">0</span></div>
+<button class="reset" onclick="showSection('home')">← Back</button></div></div>
+</div>
+<script>
+let coins=Number(localStorage.getItem("dogeCoins"))||0;
+let energy=Number(localStorage.getItem("dogeEnergy"));if(isNaN(energy))energy=100;
+let friends=Number(localStorage.getItem("dogeFriends"))||0;
+let taps=Number(localStorage.getItem("dogeTaps"))||0;
+function saveGame(){localStorage.setItem("dogeCoins",coins);localStorage.setItem("dogeEnergy",energy);localStorage.setItem("dogeFriends",friends);localStorage.setItem("dogeTaps",taps)}
+function updateUI(){document.getElementById("coins").textContent=coins.toLocaleString();document.getElementById("energyText").textContent=energy+" / 100";document.getElementById("energyFill").style.width=energy+"%";document.getElementById("friendCount").textContent=friends;document.getElementById("yourRankCoins").textContent=coins.toLocaleString()}
+document.getElementById("doge").addEventListener("click",function(e){if(energy<=0){alert("⚡ No energy! Wait for it to recharge.");return}coins++;energy--;taps++;saveGame();updateUI();createPlus(e.clientX,e.clientY)})
+function createPlus(x,y){const el=document.createElement("div");el.className="plus";el.textContent="+1 🪙";el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),800)}
+function showSection(name){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(name).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function claimTask(button,reward){if(button.dataset.claimed==="true")return;coins+=reward;button.textContent="✓ DONE";button.style.background="#4b4656";button.style.color="white";button.dataset.claimed="true";saveGame();updateUI()}
+function inviteFriend(){friends++;coins+=100;saveGame();updateUI();alert("👥 Friend invited!\n+100 🪙")}
+function resetGame(){if(!confirm("Reset your DOGE EMPIRE progress?"))return;coins=0;energy=100;friends=0;taps=0;saveGame();updateUI();showSection("home")}
+setInterval(()=>{if(energy<100){energy++;saveGame();updateUI()}},1000);updateUI();
+</script>
+</body>
+</html>
